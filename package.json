@@ -1,0 +1,46 @@
+{
+  "name": "rebuttal",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "dev:mock": "tsx scripts/dev-mock.ts",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "eval": "tsx eval/run.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@huggingface/transformers": "^3.8.1",
+    "framer-motion": "^15.0.3",
+    "html-to-image": "^1.11.13",
+    "kokoro-js": "^1.2.1",
+    "next": "^16.5.1",
+    "onnxruntime-node": "1.21.0",
+    "partial-json": "^0.1.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "sharp": "^0.35.6",
+    "tar": "^8.0.2"
+  }
+}

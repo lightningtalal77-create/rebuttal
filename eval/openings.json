@@ -1,0 +1,66 @@
+{
+  "This house would ban phones during the school day": {
+    "userSide": "for",
+    "opening": {
+      "steelman": "",
+      "intro": "A phone in a school bag is not the enemy of learning, and banning it solves the wrong problem.",
+      "claims": [
+        {
+          "id": "O1", "speaker": "opponent", "targets": [],
+          "text": "A ban removes the chance to learn self-control",
+          "speech": "Students will carry phones for the rest of their lives. School is the one place where adults can coach them to put a phone away by choice. Ban it, and you postpone that lesson until nobody is there to teach it.",
+          "warrant": "Self-control is learned by practising it with guidance.",
+          "evidence": { "type": "none", "text": "", "verifiable": false }
+        },
+        {
+          "id": "O2", "speaker": "opponent", "targets": [],
+          "text": "Phones keep families connected when it matters",
+          "speech": "Many students travel alone, look after siblings or manage a health condition. A parent who can reach them directly is a real safeguard. Sending every message through a busy school office adds delay at the moment when speed counts.",
+          "warrant": "Direct contact is faster than going through an office.",
+          "evidence": { "type": "none", "text": "", "verifiable": false }
+        },
+        {
+          "id": "O3", "speaker": "opponent", "targets": [],
+          "text": "Bans are enforced unfairly and cost teachers time",
+          "speech": "Somebody has to police this rule. Teachers become phone inspectors, lessons stop for confiscations, and some students are searched more than others. The rule meant to protect learning time ends up spending it.",
+          "warrant": "Every rule needs enforcement, which takes class time and discretion.",
+          "evidence": { "type": "none", "text": "", "verifiable": false }
+        }
+      ],
+      "closing": "Teach students to manage their phones, and you prepare them for the world they already live in.",
+      "strongestClaimId": "O1"
+    }
+  },
+  "This house would make city public transport free": {
+    "userSide": "for",
+    "opening": {
+      "steelman": "",
+      "intro": "Free transport sounds generous, but somebody pays, and it is often the passenger in a worse way.",
+      "claims": [
+        {
+          "id": "O1", "speaker": "opponent", "targets": [],
+          "text": "Losing fares means losing service",
+          "speech": "Fares pay for drivers, repairs and late-night routes. Take them away and transport competes with hospitals and schools for the same budget every year. When money is tight, the bus that gets cut is the one poorer areas rely on.",
+          "warrant": "A network that depends on yearly budgets is easier to cut than one with its own income.",
+          "evidence": { "type": "none", "text": "", "verifiable": false }
+        },
+        {
+          "id": "O2", "speaker": "opponent", "targets": [],
+          "text": "Free rides do not get drivers out of their cars",
+          "speech": "People drive because the bus is slow, crowded or does not go where they need. Price is rarely the main reason. Make it free and you mostly attract people who would have walked or cycled, while the traffic stays the same.",
+          "warrant": "Drivers choose on speed and convenience more than on price.",
+          "evidence": { "type": "none", "text": "", "verifiable": false }
+        },
+        {
+          "id": "O3", "speaker": "opponent", "targets": [],
+          "text": "Helping everyone equally wastes money on those who can pay",
+          "speech": "A free ticket for a wealthy commuter is public money spent on somebody who did not need it. Discounts aimed at students and low-income families do more good for less. Fairness means helping the people who are struggling, not everybody at once.",
+          "warrant": "Targeted help reaches need at a lower cost.",
+          "evidence": { "type": "none", "text": "", "verifiable": false }
+        }
+      ],
+      "closing": "Spend the money on better buses, and people will choose them.",
+      "strongestClaimId": "O1"
+    }
+  }
+}

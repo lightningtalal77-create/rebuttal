@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep: #042238;
+  --color-hall: #063a5e;
+  --color-un: #009edb;
+  --color-action: #0072a8;
+  --color-sky: #cfeaf7;
+  --color-mist: #eef5fa;
+  --color-line: #d3e1ea;
+  --color-ink: #0a2439;
+  --color-soft: #48627a;
+  --color-brass: #e2bd78;
+  --color-yes: #12805a;
+  --color-part: #9a6400;
+  --color-no: #b93434;
+  --font-sans: var(--font-noto-sans), system-ui, sans-serif;
+  --font-display: var(--font-noto-serif), Georgia, serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-deep);
+    color-scheme: light;
+  }
+  body {
+    min-height: 100dvh;
+    color: #fff;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  summary,
+  label:has(input[type="radio"], input[type="checkbox"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-un);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* The room itself: light from the dome, dark towards the aisles. */
+  .hall {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(90% 60% at 50% -8%, rgb(120 208 245 / 0.5), transparent 70%),
+      linear-gradient(#0a5d8f, #06395c 46%, #042238);
+  }
+  .hall canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* White working surfaces. */
+  .sheet {
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 2px 4px rgb(2 20 34 / 0.25),
+      0 24px 60px -18px rgb(2 20 34 / 0.65);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.85rem;
+    padding: 0.45rem 1.2rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: 1.25;
+    transition:
+      background-color 0.18s,
+      border-color 0.18s,
+      transform 0.18s;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--color-un);
+    background: var(--color-mist);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .btn-main {
+    border-color: transparent;
+    background: var(--color-action);
+    color: #fff;
+  }
+  .btn-main:hover:not(:disabled) {
+    border-color: transparent;
+    background: #005f8d;
+  }
+  /* For buttons set straight on the hall. */
+  .btn-hall {
+    border-color: rgb(255 255 255 / 0.35);
+    background: rgb(4 34 56 / 0.55);
+    color: #fff;
+    backdrop-filter: blur(8px);
+  }
+  .btn-hall:hover:not(:disabled) {
+    border-color: #fff;
+    background: rgb(4 34 56 / 0.8);
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 0.6rem;
+    background: var(--color-mist);
+    padding: 0.65rem 0.9rem;
+    color: var(--color-ink);
+  }
+  .field::placeholder {
+    color: #5d7588;
+  }
+
+  /* Chunky buttons that sink when pressed, for the moments that move the game on. */
+  .press {
+    --face: var(--color-action);
+    --side: #004a6e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.4rem;
+    border-radius: 0.9rem;
+    background: linear-gradient(rgb(255 255 255 / 0.16), transparent 55%) var(--face);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.4) inset,
+      0 6px 0 var(--side),
+      0 14px 26px -6px rgb(2 20 34 / 0.7);
+    transition:
+      transform 0.12s,
+      box-shadow 0.12s,
+      filter 0.15s;
+  }
+  .press:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.4) inset,
+      0 8px 0 var(--side),
+      0 20px 30px -6px rgb(2 20 34 / 0.7);
+  }
+  .press:active:not(:disabled) {
+    transform: translateY(5px);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.3) inset,
+      0 1px 0 var(--side),
+      0 4px 10px -2px rgb(2 20 34 / 0.7);
+  }
+  .press:disabled {
+    cursor: not-allowed;
+    filter: grayscale(0.7) brightness(0.8);
+  }
+  .press-yes {
+    --face: #12805a;
+    --side: #0a5139;
+  }
+  .press-no {
+    --face: #b93434;
+    --side: #7c1f1f;
+  }
+  .press-brass {
+    --face: #e9c27a;
+    --side: #a87a33;
+    color: var(--color-ink);
+  }
+  .press-big {
+    min-height: 5rem;
+    border-radius: 1.2rem;
+    font-size: 1.35rem;
+  }
+
+  /* The microphone, with a halo that grows with your voice. */
+  .mic-ring {
+    --loud: 0;
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+  .mic-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgb(185 52 52 / 0.28);
+    opacity: 0;
+    transform: scale(calc(1 + var(--loud) * 0.75));
+  }
+  .mic-live::before {
+    opacity: 1;
+  }
+  .mic-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.25rem;
+    height: 5.25rem;
+    border-radius: 50%;
+    background: linear-gradient(rgb(255 255 255 / 0.18), transparent 55%) var(--color-action);
+    color: #fff;
+    box-shadow:
+      0 5px 0 #004a6e,
+      0 14px 24px -8px rgb(2 20 34 / 0.6);
+    transition:
+      transform 0.12s,
+      box-shadow 0.12s,
+      filter 0.15s;
+  }
+  .mic-button:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+  .mic-button:active:not(:disabled),
+  .mic-button-on {
+    transform: translateY(3px);
+    box-shadow:
+      0 2px 0 #004a6e,
+      0 6px 12px -4px rgb(2 20 34 / 0.6);
+  }
+  .mic-button-on {
+    background: linear-gradient(rgb(255 255 255 / 0.18), transparent 55%) var(--color-no);
+    box-shadow: 0 2px 0 #7c1f1f;
+  }
+  .mic-button:disabled {
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+    opacity: 0.7;
+  }
+
+  /* Argument cards. */
+  .card-slot {
+    width: min(15.5rem, 100%);
+    min-height: 19.5rem;
+    list-style: none;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 1.1rem;
+    background: linear-gradient(160deg, #fff, #eaf3f9);
+    color: var(--color-ink);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.6) inset,
+      0 3px 0 #b9cfdd,
+      0 22px 40px -14px rgb(2 20 34 / 0.75);
+    transition:
+      box-shadow 0.25s,
+      background 0.25s;
+  }
+  .card-picked {
+    background: linear-gradient(160deg, #fffdf6, #fbecc9);
+    box-shadow:
+      0 0 0 3px #e2bd78,
+      0 6px 0 #a87a33,
+      0 34px 50px -14px rgb(2 20 34 / 0.85);
+  }
+  .card-own {
+    background: rgb(4 42 68 / 0.78);
+    color: #fff;
+    border: 2px dashed rgb(226 189 120 / 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 22px 40px -14px rgb(2 20 34 / 0.75);
+  }
+  .card-back {
+    background:
+      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.05) 0 10px, transparent 10px 20px),
+      linear-gradient(160deg, #0b6ea5, #063a5e);
+    color: #bfe6f8;
+    box-shadow:
+      0 0 0 6px #fff inset,
+      0 22px 40px -14px rgb(2 20 34 / 0.75);
+  }
+  @media (width < 40rem) {
+    .card-slot {
+      width: 100%;
+      min-height: 0;
+    }
+    .card-back {
+      height: 8rem;
+    }
+  }
+
+  /* A desk nameplate, as on every delegate's table. */
+  .nameplate {
+    display: inline-block;
+    border-radius: 0.3rem;
+    background: linear-gradient(#fff, #dfeaf1);
+    padding: 0.3rem 1.1rem;
+    color: var(--color-ink);
+    font-weight: 700;
+    box-shadow:
+      0 3px 0 #9db4c4,
+      0 12px 24px rgb(2 20 34 / 0.5);
+  }
+
+  .light {
+    flex: none;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 20%, transparent);
+  }
+
+  .fallacy {
+    background: rgb(185 52 52 / 0.1);
+    color: inherit;
+    text-decoration: underline wavy var(--color-no) 1.5px;
+    text-underline-offset: 5px;
+    cursor: help;
+  }
+
+  /* The ring that fills while the camera takes its first reading. */
+  .measure-ring circle {
+    stroke-dasharray: 100;
+    animation: measure 2.5s linear forwards;
+  }
+  .breathing {
+    animation: breathing 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes measure {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes breathing {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
